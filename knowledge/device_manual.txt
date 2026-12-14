@@ -1,0 +1,44 @@
+EDGESENSE DEVICE MANUAL
+=======================
+
+MOTOR_01
+--------
+Type: Industrial AC Motor
+Sensor package: Temperature + vibration + battery + RSSI
+Location: Production Line A
+Recommended inspection interval: 500 operating hours
+
+
+MOTOR_02
+--------
+Type: Industrial AC Motor
+Sensor package: Temperature + vibration + battery + RSSI
+Location: Production Line B
+Recommended inspection interval: 500 operating hours
+
+
+MOTOR_07
+--------
+Type: Industrial AC Motor
+Sensor package: Temperature + vibration + battery + RSSI
+Location: Production Line C
+Recommended inspection interval: 500 operating hours
+Cooling system: Forced air
+Temperature sensor: TMP117
+Vibration sensor: ADXL355
+
+
+PUMP_03
+-------
+Type: Industrial Water Pump
+Sensor package: Temperature + vibration + battery + RSSI
+Location: Cooling System
+Recommended inspection interval: 300 operating hours
+
+
+HVAC_01
+-------
+Type: Industrial HVAC Unit
+Sensor package: Temperature + vibration + battery + RSSI
+Location: Server Room
+Recommended inspection interval: 1000 operating hours

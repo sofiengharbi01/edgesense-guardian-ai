@@ -1,0 +1,89 @@
+EDGESENSE TECHNOLOGIES
+INDUSTRIAL DEVICE MAINTENANCE RULES
+====================================
+
+TEMPERATURE RULES
+-----------------
+
+Below 70°C:
+NORMAL
+
+70°C to below 80°C:
+WARNING
+
+80°C to below 90°C:
+CRITICAL
+
+90°C or higher:
+EMERGENCY
+
+
+VIBRATION RULES
+---------------
+
+Below 4 mm/s:
+NORMAL
+
+4 mm/s to 8 mm/s:
+WARNING
+
+Above 8 mm/s:
+CRITICAL
+
+
+BATTERY RULES
+-------------
+
+Above 30%:
+NORMAL
+
+15% to 30%:
+LOW
+
+Below 15%:
+CRITICAL
+
+
+NETWORK SIGNAL / RSSI
+---------------------
+
+Above -70 dBm:
+GOOD
+
+-70 dBm to -85 dBm:
+WEAK
+
+Below -85 dBm:
+CRITICAL
+
+
+DIAGNOSTIC GUIDELINES
+---------------------
+
+High temperature may indicate:
+- insufficient cooling
+- excessive mechanical load
+- friction
+- environmental overheating
+
+High vibration may indicate:
+- mechanical imbalance
+- bearing problems
+- misalignment
+- loose components
+
+Weak RSSI may indicate:
+- excessive distance from gateway
+- obstacles
+- electromagnetic interference
+- antenna problems
+
+
+IMPORTANT SAFETY RULE
+---------------------
+
+Sensor readings indicate possible abnormal conditions.
+They do NOT prove that a physical component is damaged.
+
+The AI must never claim that a device has been physically
+repaired unless a confirmed maintenance record exists.

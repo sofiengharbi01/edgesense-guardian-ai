@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Guardian AI · EdgeSense</title>
+
+    <link
+        rel="stylesheet"
+        href="/static/style.css"
+    >
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+</head>
+
+
+<body class="guardian-page">
+
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <img
+                src="/static/assets/Guardian%20AI%20EdgeSense%20Logo.png"
+                alt="Guardian AI - EdgeSense"
+                class="brand-logo"
+            >
+        </div>
+
+
+        <nav class="main-navigation">
+
+            <a
+                class="nav-item"
+                href="/"
+            >
+                <span class="nav-icon">
+                    <i data-lucide="layout-dashboard"></i>
+                </span>
+
+                <span class="nav-label">
+                    Overview
+                </span>
+            </a>
+
+
+            <a
+                class="nav-item"
+                href="/#devices"
+            >
+                <span class="nav-icon">
+                    <i data-lucide="cpu"></i>
+                </span>
+
+                <span class="nav-label">
+                    Devices
+                </span>
+            </a>
+
+
+            <a
+                class="nav-item active"
+                href="/guardian"
+            >
+                <span class="nav-icon">
+                    <i data-lucide="bot"></i>
+                </span>
+
+                <span class="nav-label">
+                    Guardian AI
+                </span>
+            </a>
+
+
+            <a
+                class="nav-item"
+                href="/#tickets"
+            >
+                <span class="nav-icon">
+                    <i data-lucide="wrench"></i>
+                </span>
+
+                <span class="nav-label">
+                    Maintenance
+                </span>
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-footer">
+
+            <div class="system-status">
+
+                <span class="status-dot"></span>
+
+                System operational
+
+            </div>
+
+            <small>
+                EdgeSense Guardian v1.0
+            </small>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- Main Guardian Workspace -->
+
+    <main class="main-content guardian-main">
+
+
+        <!-- Top bar -->
+
+        <header class="topbar">
+
+            <div>
+
+                <p class="eyebrow">
+                    AI OPERATIONS CENTER
+                </p>
+
+                <h2>
+                    Guardian AI
+                </h2>
+
+            </div>
+
+
+            <div class="guardian-status">
+
+                <span class="guardian-status-dot"></span>
+
+                <span>
+                    AI ENGINE ONLINE
+                </span>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- AI Workspace -->
+
+        <section class="guardian-workspace">
+
+
+            <!-- Chat area -->
+
+            <div class="guardian-chat-panel">
+
+
+                <div class="guardian-chat-top">
+
+                    <div class="guardian-profile">
+
+                        <div class="guardian-large-avatar">
+
+                            <i data-lucide="shield-check"></i>
+
+                        </div>
+
+
+                        <div>
+
+                            <h3>
+                                Guardian AI
+                            </h3>
+
+                            <p>
+                                IoT Monitoring & Predictive Maintenance
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="ai-live-badge">
+
+                        <span></span>
+
+                        LIVE
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Messages -->
+
+                <div
+                    id="guardian-page-messages"
+                    class="guardian-page-messages"
+                >
+
+                    <div class="guardian-welcome">
+
+                        <div class="guardian-welcome-icon">
+
+                            <i data-lucide="shield-check"></i>
+
+                        </div>
+
+
+                        <h3>
+                            How can I help?
+                        </h3>
+
+
+                        <p>
+                            Ask me about device health,
+                            sensor anomalies, historical trends,
+                            or recommended maintenance actions.
+                        </p>
+
+
+                        <div class="guardian-suggestion-grid">
+
+                            <button
+                                data-question="What is the current status of MOTOR_07?"
+                            >
+
+                                <i data-lucide="activity"></i>
+
+                                <span>
+                                    Check MOTOR_07
+                                </span>
+
+                            </button>
+
+
+                            <button
+                                data-question="Has MOTOR_07 been getting worse? Analyze its recent sensor history."
+                            >
+
+                                <i data-lucide="trending-up"></i>
+
+                                <span>
+                                    Analyze sensor trend
+                                </span>
+
+                            </button>
+
+
+                            <button
+                                data-question="What devices currently require attention?"
+                            >
+
+                                <i data-lucide="triangle-alert"></i>
+
+                                <span>
+                                    Find anomalies
+                                </span>
+
+                            </button>
+
+
+                            <button
+                                data-question="What maintenance actions do you recommend for MOTOR_07?"
+                            >
+
+                                <i data-lucide="wrench"></i>
+
+                                <span>
+                                    Maintenance advice
+                                </span>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Input -->
+
+                <div class="guardian-page-input">
+
+                    <div class="guardian-input-wrapper">
+
+                        <i data-lucide="message-square"></i>
+
+                        <input
+                            id="guardian-page-input"
+                            type="text"
+                            placeholder="Ask Guardian AI anything about your IoT environment..."
+                            autocomplete="off"
+                        >
+
+
+                        <button
+                            id="guardian-page-send"
+                            aria-label="Send message"
+                        >
+
+                            <i data-lucide="arrow-up"></i>
+
+                        </button>
+
+                    </div>
+
+
+                    <div class="guardian-input-hint">
+
+                        <span>
+                            Guardian AI can analyze live sensor data and maintenance history.
+                        </span>
+
+                        <span>
+                            Press Enter to send
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- AI capabilities -->
+
+            <aside class="guardian-info-panel">
+
+
+                <div class="info-card">
+
+                    <div class="info-card-icon">
+                        <i data-lucide="scan-search"></i>
+                    </div>
+
+                    <div>
+
+                        <h4>
+                            Anomaly Detection
+                        </h4>
+
+                        <p>
+                            Detect abnormal temperature,
+                            vibration, battery and connectivity
+                            conditions.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="info-card">
+
+                    <div class="info-card-icon">
+                        <i data-lucide="chart-no-axes-combined"></i>
+                    </div>
+
+                    <div>
+
+                        <h4>
+                            Trend Analysis
+                        </h4>
+
+                        <p>
+                            Analyze recent sensor history
+                            to identify deterioration or
+                            emerging patterns.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="info-card">
+
+                    <div class="info-card-icon">
+                        <i data-lucide="book-open"></i>
+                    </div>
+
+                    <div>
+
+                        <h4>
+                            Maintenance Knowledge
+                        </h4>
+
+                        <p>
+                            Combine sensor readings with
+                            EdgeSense maintenance rules
+                            and equipment documentation.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="info-card">
+
+                    <div class="info-card-icon">
+                        <i data-lucide="shield-check"></i>
+                    </div>
+
+                    <div>
+
+                        <h4>
+                            Safety First
+                        </h4>
+
+                        <p>
+                            Guardian AI reports hypotheses
+                            and recommendations without
+                            pretending to confirm physical repairs.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="guardian-capabilities">
+
+                    <p class="eyebrow">
+                        AVAILABLE TOOLS
+                    </p>
+
+
+                    <div class="capability">
+
+                        <i data-lucide="radio"></i>
+
+                        <span>
+                            Live device status
+                        </span>
+
+                    </div>
+
+
+                    <div class="capability">
+
+                        <i data-lucide="history"></i>
+
+                        <span>
+                            Sensor history
+                        </span>
+
+                    </div>
+
+
+                    <div class="capability">
+
+                        <i data-lucide="database-search"></i>
+
+                        <span>
+                            Maintenance knowledge
+                        </span>
+
+                    </div>
+
+
+                    <div class="capability">
+
+                        <i data-lucide="clipboard-plus"></i>
+
+                        <span>
+                            Maintenance tickets
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </aside>
+
+        </section>
+
+
+    </main>
+
+
+    <script src="/static/guardian.js"></script>
+
+</body>
+
+</html>

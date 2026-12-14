@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>EdgeSense Guardian AI</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<!-- Floating Guardian AI -->
+<div id="guardian-floating">
+
+    <button
+        id="guardian-chat-toggle"
+        class="guardian-chat-button"
+        aria-label="Open Guardian AI"
+    >
+        <div class="guardian-chat-icon">
+            <i data-lucide="bot"></i>
+        </div>
+
+        <span class="guardian-online-dot"></span>
+    </button>
+
+
+    <div
+        id="guardian-chat-window"
+        class="guardian-chat-window"
+    >
+
+        <div class="guardian-chat-header">
+
+            <div class="guardian-chat-identity">
+
+                <div class="guardian-avatar">
+                    <i data-lucide="shield-check"></i>
+                </div>
+
+                <div>
+                    <strong>Guardian AI</strong>
+
+                    <span>
+                        <span class="online-indicator"></span>
+                        Online
+                    </span>
+                </div>
+
+            </div>
+
+            <button
+                id="guardian-chat-close"
+                class="chat-icon-button"
+                aria-label="Close chat"
+            >
+                <i data-lucide="x"></i>
+            </button>
+
+        </div>
+
+
+        <div
+            id="floating-chat-messages"
+            class="floating-chat-messages"
+        >
+
+            <div class="floating-message assistant">
+
+                <div class="floating-message-avatar">
+                    <i data-lucide="shield-check"></i>
+                </div>
+
+                <div class="floating-message-content">
+
+                    <strong>Guardian AI</strong>
+
+                    <p>
+                        Hello! I'm Guardian AI.
+                        I can monitor your IoT devices,
+                        analyze anomalies and recommend
+                        maintenance actions.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="floating-chat-suggestions">
+
+            <button
+                data-question="What is the current status of MOTOR_07?"
+            >
+                <i data-lucide="activity"></i>
+                MOTOR_07 status
+            </button>
+
+            <button
+                data-question="Has MOTOR_07 been getting worse? Analyze its recent sensor history."
+            >
+                <i data-lucide="trending-up"></i>
+                Analyze trend
+            </button>
+
+        </div>
+
+
+        <div class="floating-chat-input">
+
+            <input
+                id="floating-chat-input"
+                type="text"
+                placeholder="Ask Guardian AI..."
+                autocomplete="off"
+            />
+
+            <button
+                id="floating-chat-send"
+                aria-label="Send message"
+            >
+                <i data-lucide="arrow-up"></i>
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="app-shell">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <img
+                src="/static/assets/Guardian%20AI%20EdgeSense%20Logo.png"
+                alt="Guardian AI - EdgeSense"
+                class="brand-logo"
+            >
+        </div>
+
+        <nav class="main-navigation">
+
+    <a class="nav-item active" href="#">
+        <span class="nav-icon">
+            <i data-lucide="layout-dashboard"></i>
+        </span>
+
+        <span class="nav-label">
+            Overview
+        </span>
+    </a>
+
+
+    <a class="nav-item" href="#devices">
+        <span class="nav-icon">
+            <i data-lucide="cpu"></i>
+        </span>
+
+        <span class="nav-label">
+            Devices
+        </span>
+    </a>
+
+
+    <a class="nav-item" href="/guardian">
+        <span class="nav-icon">
+            <i data-lucide="bot"></i>
+        </span>
+
+        <span class="nav-label">
+            Guardian AI
+        </span>
+    </a>
+
+
+    <a class="nav-item" href="#tickets">
+        <span class="nav-icon">
+            <i data-lucide="wrench"></i>
+        </span>
+
+        <span class="nav-label">
+            Maintenance
+        </span>
+    </a>
+
+</nav>
+
+        <div class="sidebar-footer">
+            <div class="system-status">
+                <span class="status-dot"></span>
+                System operational
+            </div>
+
+            <small>
+                EdgeSense Technologies
+            </small>
+        </div>
+
+    </aside>
+
+
+    <!-- Main content -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <header class="topbar">
+
+            <div>
+                <p class="eyebrow">INDUSTRIAL IOT OPERATIONS</p>
+                <h2>Operations Overview</h2>
+            </div>
+
+            <div class="topbar-actions">
+
+                <div class="simulation-status">
+                    <span class="status-dot"></span>
+                    Simulation active
+                </div>
+
+                <button
+                    id="advance-btn"
+                    class="secondary-button"
+                >
+                    Advance simulation
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- KPI cards -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-label">
+                    TOTAL DEVICES
+                </div>
+
+                <div
+                    id="total-devices"
+                    class="stat-value"
+                >
+                    —
+                </div>
+
+                <div class="stat-description">
+                    Connected assets
+                </div>
+            </div>
+
+
+            <div class="stat-card">
+                <div class="stat-label">
+                    NORMAL
+                </div>
+
+                <div
+                    id="normal-devices"
+                    class="stat-value normal"
+                >
+                    —
+                </div>
+
+                <div class="stat-description">
+                    Operating normally
+                </div>
+            </div>
+
+
+            <div class="stat-card">
+                <div class="stat-label">
+                    WARNING
+                </div>
+
+                <div
+                    id="warning-devices"
+                    class="stat-value warning"
+                >
+                    —
+                </div>
+
+                <div class="stat-description">
+                    Require attention
+                </div>
+            </div>
+
+
+            <div class="stat-card">
+                <div class="stat-label">
+                    CRITICAL
+                </div>
+
+                <div
+                    id="critical-devices"
+                    class="stat-value critical"
+                >
+                    —
+                </div>
+
+                <div class="stat-description">
+                    Immediate inspection
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- Devices -->
+        <section id="devices" class="section">
+
+            <div class="section-header">
+                <div>
+                    <p class="eyebrow">LIVE MONITORING</p>
+                    <h3>Connected Devices</h3>
+                </div>
+
+                <button
+                    id="refresh-btn"
+                    class="secondary-button"
+                >
+                    Refresh
+                </button>
+            </div>
+
+            <div
+                id="device-grid"
+                class="device-grid"
+            >
+                <div class="loading">
+                    Loading devices...
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- AI + selected device -->
+        <section class="workspace">
+
+            <!-- Selected device -->
+            <div class="panel device-detail-panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <p class="eyebrow">DEVICE DETAILS</p>
+
+                        <h3 id="selected-device-name">
+                            Select a device
+                        </h3>
+                    </div>
+
+                    <span
+                        id="selected-device-status"
+                        class="status-badge"
+                    >
+                        —
+                    </span>
+
+                </div>
+
+
+                <div
+                    id="device-detail"
+                    class="device-detail"
+                >
+
+                    <div class="empty-state">
+                        Select a device to view
+                        sensor details.
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Maintenance -->
+        <section
+            id="tickets"
+            class="section"
+        >
+
+            <div class="section-header">
+
+                <div>
+                    <p class="eyebrow">
+                        MAINTENANCE OPERATIONS
+                    </p>
+
+                    <h3>Maintenance Tickets</h3>
+                </div>
+
+            </div>
+
+
+            <div class="ticket-panel">
+
+                <div class="ticket-info">
+
+                    <div class="ticket-icon">
+                        !
+                    </div>
+
+                    <div>
+                        <strong>
+                            Maintenance actions
+                        </strong>
+
+                        <p>
+                            Guardian AI can create maintenance
+                            tickets when an issue requires
+                            escalation.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div
+                    id="ticket-status"
+                    class="ticket-status"
+                >
+                    No new tickets in this session.
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer>
+            EdgeSense Guardian AI · Intelligent IoT
+            Monitoring & Predictive Maintenance
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="/static/app.js"></script>
+
+</body>
+</html>
